@@ -44,3 +44,17 @@ Neste projeto, desenvolvi um site de portfólio pessoal com o objetivo de aprese
 Você pode visualizar o portfólio completo acessando o link abaixo:
 
 👉 **https://dnchf.github.io/Portifolio-Danilo/**
+
+
+---
+
+## 🌐 Idiomas / Languages
+
+O portfólio conta com seletor de idioma **PT / EN** no cabeçalho (barra ao lado do menu).
+
+- A escolha do idioma é salva automaticamente (`localStorage`).
+- Todos os textos da página (menus, seções, cards, modais, listas do LinkedIn/GitHub) são traduzidos.
+- Frases digitaras do topo e avisos internos também acompanham o idioma escolhido.
+- Para ajustar qualquer texto, edite o dicionário em `javascript/i18n.js` (objetos `DICT`, chaves `[pt, en]`).
+
+The language selector is in the header. Translations live in `javascript/i18n.js`.

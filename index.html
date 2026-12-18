@@ -4,288 +4,687 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danilo Fonseca | Portfólio </title>
-    <link rel="stylesheet" href="./Src/Styles.css">
-    <link rel="icon" type="image/x-icon" href="Src/Imagens/logo-site.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Danilo Fonseca | Portfólio</title>
+    <meta name="description"
+        content="Portfólio de Danilo Fonseca, estudante de Análise e Desenvolvimento de Sistemas: projetos, habilidades e contatos.">
+    <meta name="theme-color" content="#1f1f1f">
+    <meta property="og:title" content="Danilo Fonseca | Portfólio">
+    <meta property="og:description" content="Estudante de ADS e desenvolvedor júnior. Veja meus projetos.">
+    <meta property="og:type" content="website">
 
+    <script>
+        (function () {
+            var ONCE = false;
+            var r = document.documentElement;
+            try {
+                var savedLang = localStorage.getItem("df-lang");
+                if (savedLang === "en") r.lang = "en";
+                var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                var seen = ONCE && sessionStorage.getItem("visited");
+                if (!reduce && !seen) {
+                    r.classList.add("loading");
+                    setTimeout(function () { r.classList.remove("loading"); }, 8000); // plano B
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <link rel="preload" href="./Src/fonts/Nordic-Alternative.woff" as="font" type="font/woff" crossorigin>
+    <link rel="icon" type="image/png" href="Src/Imagens/logo-site.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./Src/Styles.css">
+    <link rel="stylesheet" href="./Src/Sobre.css">
 </head>
 
 <body>
+
+    <!-- Tela de loading -->
+    <div id="loader" role="status" aria-label="Carregando" data-i18n-aria-label="loader.loading">
+        <div class="loader-bg"></div>
+        <div class="loader-mark" aria-hidden="true">
+            <span class="mark-base">DN</span>
+            <span class="mark-fill">DN</span>
+        </div>
+        <div class="loader-info">
+            <div class="loader-count"><span id="loader-num">0</span>%</div>
+            <div class="loader-bar"><span id="loader-fill"></span></div>
+        </div>
+    </div>
 
     <!-- Particles Background -->
     <div id="particles-js"></div>
 
     <header>
-
         <div class="header-container">
-            <h1>DANIFONS</h1>
+            <a href="#top" class="logo" id="logo">FONSECA</a>
 
-            <nav>
-                <a href="#sobre-mim">Sobre Mim</a>
-                <a href="#linguagens">Linguagens</a>
-                <a href="#projetos">Projetos</a>
-                <a href="#contatos">Contatos</a>
-            </nav>
+            <div class="header-side">
+                <nav>
+                    <a href="#sobre-mim" data-i18n="nav.sobre">Sobre Mim</a>
+                    <a href="#habilidades" data-i18n="nav.habilidades">Habilidades</a>
+                    <a href="#projetos" data-i18n="nav.projetos">Projetos</a>
+                    <a href="#experiencias" data-i18n="nav.experiencias">Experiências</a>
+                    <a href="#contatos" data-i18n="nav.contatos">Contatos</a>
+                </nav>
+
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria-label="lang.groupAria">
+                    <button type="button" class="ativo" data-lang-btn="pt" aria-pressed="true"
+                        title="Exibir site em português" data-i18n-title="lang.ptTitle">PT</button>
+                    <button type="button" data-lang-btn="en" aria-pressed="false" title="Exibir site em inglês"
+                        data-i18n-title="lang.enTitle">EN</button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <main class="hero">
+    <main class="hero" id="top">
+        <div class="hero-mark" aria-hidden="true">DN</div>
         <h1>Danilo <br> <span>Fonseca</span></h1>
         <div class="detalhe"></div>
-        <p id="typing-name"></p>
+        <p id="typing-name" aria-live="off"></p>
     </main>
 
-    <section class="backgroud">
-        <section class="secao-sobre">
-            <section id="sobre-mim">
-                <section class="secao-sobre reveal">
-                    <div class="container">
+    <div class="backgroud">
 
-                        <div class="sobre-texto">
-                            <h2>Sobre Mim</h2>
-                            <div class="detalhe_infos"></div>
-                            <div class="linha"></div>
+        <section class="secao-sobre" id="sobre-mim">
+            <div class="container reveal">
+                <h2 data-i18n="sobre.title">Sobre Mim</h2>
+                <div class="detalhe_infos"></div>
 
-                            <p>
-                                Sou Danilo Chagas Fonseca, estudante de Análise e Desenvolvimento de Sistemas, apaixonado por tecnologia e desenvolvimento web.
-                                Ao ingressar na área, descobri não apenas um campo de estudo, mas um universo de possibilidades para criar soluções eficientes e bem estruturadas. Desde então, venho investindo continuamente no aprimoramento técnico, na construção de projetos e na evolução das minhas habilidades.
-                                Este portfólio representa minha jornada, dedicação e crescimento profissional.
-                                Seja bem-vindo. </p>
+                <div class="sobre-grid">
+                    <!-- Coluna Esquerda: Apresentação -->
+                    <div class="sobre-texto">
+                        <h3 class="sobre-nome" data-i18n-html="sobre.nomeHtml">Sou <br><span>Danilo Fonseca</span></h3>
 
-                            <div class="destaques">
-                                <div>💻 Programdor Junior</div>
-                                <div>🚀 Sempre aprendendo</div>
-                                <div>📊 Organização e lógica</div>
-                            </div>
+                        <p data-i18n="sobre.p1">
+                            Analista e Desenvolvedor de Sistemas e entusiasta da tecnologia. Tenho experiência com
+                            suporte técnico e desenvolvimento de projetos utilizando HTML, CSS, JavaScript, Python e
+                            SQL. Estou sempre buscando aprender novas tecnologias, desenvolver minhas habilidades e
+                            transformar ideias em soluções práticas.
+                        </p>
+                    </div>
 
-                            
 
-                            <a href="./Src/curriculo/curriculo-danilo.pdf" class="btn">Ver Currículo</a>
+                    <div class="sobre-perfil-box">
+                        <div class="perfil-tabs" role="tablist" aria-label="Alternar perfil profissional"
+                            data-i18n-aria-label="tabs.aria">
+                            <button type="button" class="perfil-tab ativo" role="tab" aria-selected="true"
+                                aria-controls="painel-linkedin" data-perfil="linkedin" title="Ver LinkedIn"
+                                data-i18n-title="tabs.liTitle">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </button>
+                            <button type="button" class="perfil-tab" role="tab" aria-selected="false"
+                                aria-controls="painel-github" data-perfil="github" title="Ver GitHub"
+                                data-i18n-title="tabs.ghTitle">
+                                <i class="fa-brands fa-github"></i>
+                            </button>
                         </div>
 
+                        <div class="perfil-card" id="perfil-card">
+
+                            <!-- ================= LINKEDIN ================= -->
+                            <article class="perfil-painel janela-li" id="painel-linkedin" role="tabpanel"
+                                aria-label="Meu perfil no LinkedIn" data-i18n-aria-label="panel.liAria">
+                                <div class="janela-corpo" tabindex="0" role="region"
+                                    aria-label="Perfil do LinkedIn, role para ver mais"
+                                    data-i18n-aria-label="panel.liRegion">
+                                    <div class="li-banner">
+                                        <img src="./Src/Imagens/linkedin-banner.png" alt="" onerror="this.remove()">
+                                    </div>
+
+                                    <div class="li-topo">
+                                        <img src="./Src/Imagens/linkedin-avatar.png" alt="Foto de Danilo Fonseca"
+                                            data-i18n-alt="li.avatarAlt" class="li-avatar">
+                                    </div>
+
+                                    <div class="li-info">
+                                        <h3>
+                                            Danilo Fonseca
+                                            <i class="fa-solid fa-shield-halved" title="Verificado"></i>
+                                            <a href="https://www.linkedin.com/in/danilo-ch" target="_blank"
+                                                rel="noopener" class="li-ext" title="Abrir perfil no LinkedIn"
+                                                aria-label="Abrir perfil no LinkedIn">↗</a>
+                                        </h3>
+                                        <p class="li-headline" data-i18n="li.headline">Analista de sistemas | Python •
+                                            C# • SQL • JavaScript •
+                                            HTML/CSS • Node.js</p>
+                                        <p class="li-local"><span data-i18n="li.local">Itapecerica da Serra, São Paulo,
+                                                Brasil ·</span>
+                                            <button type="button" class="link-azul" data-abrir="modal-li-contato" data-i18n="contact.info">Dados
+                                                de contato</button>
+                                        </p>
+                                        <p class="li-conexoes" data-i18n="li.connections">Mais de 500 conexões</p>
+
+                                        <div class="li-pills" role="group" aria-label="Filtrar perfil"
+                                            data-i18n-aria-label="li.filterAria">
+                                            <button type="button" class="ativo" data-tab="tudo" aria-pressed="true"
+                                                data-i18n="pill.overview">Visão geral</button>
+                                            <button type="button" data-tab="experiencia" aria-pressed="false"
+                                                data-i18n="pill.experience">Experiência</button>
+                                            <button type="button" data-tab="formacao" aria-pressed="false"
+                                                data-i18n="pill.education">Formação</button>
+                                            <button type="button" data-tab="skills" aria-pressed="false"
+                                                data-i18n="pill.skills">Competências</button>
+                                        </div>
+
+                                        <div class="li-aberto">
+                                            <strong data-i18n="li.openToWork">Buscando emprego · Apenas
+                                                recrutadores</strong>
+                                            <span data-i18n="li.jobMeta">São Paulo, Brasil · Presencial · Híbrido</span>
+                                            <button type="button" class="link-azul" data-abrir="modal-li-detalhes"
+                                                data-i18n="li.showDetails">Exibir detalhes</button>
+                                        </div>
+
+                                        <div class="li-sec" data-cat="tudo">
+                                            <h4 data-i18n="sec.about">Sobre</h4>
+                                            <p data-i18n="li.aboutP">Analista e desenvolvedor de sistemas em formação e entusiasta da
+                                                tecnologia. Tenho experiência com suporte técnico e com projetos em
+                                                HTML, CSS, JavaScript, Python e SQL. Estou sempre aprendendo, evoluindo
+                                                e transformando ideias em soluções práticas.</p>
+                                        </div>
+
+                                        <div class="li-sec" data-cat="experiencia">
+                                            <h4 data-i18n="sec.experience">Experiência</h4>
+                                            <div class="li-item">
+                                                <strong data-i18n="exp.role">Estagiário de Suporte de TI</strong>
+                                                <span data-i18n="exp.org">Prefeitura Municipal de Itapecerica da Serra ·
+                                                    UBS</span>
+                                                <small data-i18n="exp.desc">Suporte em hardware, software e
+                                                    infraestrutura de redes.</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="li-sec" data-cat="formacao">
+                                            <h4 data-i18n="sec.education">Formação</h4>
+                                            <div class="li-item">
+                                                <strong>Universidade Cruzeiro do Sul</strong>
+                                                <span data-i18n="edu.course">Análise e Desenvolvimento de
+                                                    Sistemas</span>
+                                                <small>2025 – 2026</small>
+                                            </div>
+                                            <div class="li-item">
+                                                <strong>Sequencial Escola Técnica</strong>
+                                                <span data-i18n="edu.course2">Ensino Técnico em Logística</span>
+                                                <small data-i18n="edu.completed">Concluído</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="li-sec" data-cat="skills">
+                                            <h4 data-i18n="sec.skills">Competências</h4>
+                                            <div class="chips">
+                                                <span>Python</span><span>C#</span><span>SQL</span><span>JavaScript</span>
+                                                <span>HTML/CSS</span><span>Node.js</span><span>Git</span><span
+                                                    data-i18n="skill.support">Suporte técnico</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="janela-modal" id="modal-li-contato" hidden>
+                                    <div class="modal-topo"><strong data-i18n="contact.info">Dados de
+                                            contato</strong><button type="button" data-fechar aria-label="Fechar"
+                                            data-i18n-aria-label="btn.close">✕</button></div>
+                                    <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/danilo-ch" target="_blank"
+                                            rel="noopener">linkedin.com/in/danilo-ch</a></p>
+                                    <p><b>GitHub:</b> <a href="https://github.com/Dnchf" target="_blank"
+                                            rel="noopener">github.com/Dnchf</a></p>
+                                    <p><b data-i18n="modal.email">E-mail:</b> <a
+                                            href="mailto:danilochagasfonseca3@gmail.com">danilochagasfonseca3@gmail.com</a>
+                                    </p>
+                                    <p><b data-i18n="modal.resume">Currículo:</b> <a
+                                            href="./Src/curriculo/curriculo-danilo.pdf" target="_blank" rel="noopener"
+                                            data-i18n="modal.resumeLink">Abrir currículo em PDF ↗</a></p>
+                                    <p><b data-i18n="modal.location">Localização:</b> Itapecerica da Serra, SP</p>
+                                </div>
+
+                                <div class="janela-modal" id="modal-li-detalhes" hidden>
+                                    <div class="modal-topo"><strong data-i18n="modal.jobsTitle">Preferências de
+                                            emprego</strong><button type="button" data-fechar aria-label="Fechar"
+                                            data-i18n-aria-label="btn.close">✕</button></div>
+                                    <p><b data-i18n="modal.roles">Cargos:</b> <span
+                                            data-i18n="modal.rolesVal">Desenvolvedor Júnior, Analista de Sistemas
+                                            Júnior, Estágio em
+                                            Desenvolvimento.</span></p>
+                                    <p><b data-i18n="modal.models">Modelos:</b> <span
+                                            data-i18n="modal.modelsVal">Presencial, Híbrido.</span></p>
+                                    <p><b data-i18n="modal.locations">Localidades:</b> <span
+                                            data-i18n="modal.locationsVal">São Paulo e Região Metropolitana.</span></p>
+                                </div>
+                            </article>
+
+                            <!-- ================= GITHUB ================= -->
+                            <article class="perfil-painel janela-gh" id="painel-github" role="tabpanel"
+                                aria-label="Meu perfil no GitHub" data-i18n-aria-label="panel.ghAria" hidden>
+                                <div class="janela-corpo" tabindex="0" role="region"
+                                    aria-label="Perfil do GitHub, role para ver mais"
+                                    data-i18n-aria-label="panel.ghRegion">
+                                    <div class="gh-perfil">
+                                        <img src="./Src/Imagens/github-avatar.png" alt="Foto de perfil do GitHub"
+                                            data-i18n-alt="gh.avatarAlt" class="gh-avatar">
+                                        <div>
+                                            <h3>
+                                                Danilo Ch. Fonseca
+                                                <a href="https://github.com/Dnchf" target="_blank" rel="noopener"
+                                                    class="gh-ext" title="Abrir perfil no GitHub"
+                                                    aria-label="Abrir perfil no GitHub">↗</a>
+                                            </h3>
+                                            <p class="gh-user">Dnchf</p>
+                                            <p class="gh-bio" data-i18n="gh.bio">Estudante de Análise e Desenvolvimento
+                                                de Sistemas |
+                                                Apaixonado por tecnologia, programação e inovação.</p>
+                                            <p class="gh-seg"><i class="fa-solid fa-user-group"></i> <b
+                                                    id="gh-followers">2</b> <span
+                                                    data-i18n="gh.followers">seguidores</span> · <b
+                                                    id="gh-following">0</b> <span
+                                                    data-i18n="gh.following">seguindo</span></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="gh-readme">
+                                        <div class="gh-banner">
+                                            <strong>Danilo Ch. Fonseca</strong>
+                                            <span>Full Stack Developer in progress</span>
+                                        </div>
+
+                                        <div class="gh-badges">
+                                            <span><b>Open Source</b><em>♥</em></span>
+                                            <span><b>Status</b><em>Building the Future</em></span>
+                                            <span><b>Origin</b><em data-i18n="gh.badgeOriginValue">Brasil</em></span>
+                                        </div>
+
+                                        <h4 data-i18n="gh.aboutH4">🕷️ Sobre mim</h4>
+                                        <p data-i18n="gh.aboutP">Estudante de Análise e Desenvolvimento de Sistemas, movido pela paixão por
+                                            tecnologia e pela vontade de transformar ideias em soluções reais.
+                                            Construindo meu caminho rumo ao Full Stack, um commit de cada vez.</p>
+
+                                        <h4>🚀 Tech stack</h4>
+                                        <div class="chips chips-gh">
+                                            <span><i class="fa-brands fa-python"></i> Python</span>
+                                            <span><i class="fa-brands fa-square-js"></i> JavaScript</span>
+                                            <span><i class="fa-brands fa-java"></i> Java</span>
+                                            <span><i class="fa-brands fa-php"></i> PHP</span>
+                                            <span><i class="fa-brands fa-html5"></i> HTML5</span>
+                                            <span><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                                            <span><i class="fa-brands fa-react"></i> React</span>
+                                            <span><i class="fa-brands fa-node-js"></i> Node.js</span>
+                                            <span><i class="fa-brands fa-git-alt"></i> Git</span>
+                                            <span><i class="fa-brands fa-github"></i> GitHub</span>
+                                            <span><i class="fa-brands fa-linux"></i> Linux</span>
+                                        </div>
+
+                                        <h4 data-i18n="gh.streakH4">🔥 Consistência</h4>
+                                        <div class="gh-streak">
+                                            <div><b id="gh-total">195</b><span id="gh-total-label"
+                                                    data-i18n-html="gh.totalLabelInitial">contribuições<br>(dado de
+                                                    10/12/2026)</span></div>
+                                            <div><b id="gh-cur">0</b><span data-i18n-html="gh.streakCur">sequência
+                                                    atual<br>(dias)</span></div>
+                                            <div><b id="gh-best">4</b><span data-i18n-html="gh.streakBest">maior
+                                                    sequência<br>(dias)</span></div>
+                                        </div>
+                                        <div class="gh-grid-wrap" id="gh-grid-wrap" hidden>
+                                            <div class="gh-grid" id="gh-grid"
+                                                aria-label="Mapa de contribuições do último ano"
+                                                data-i18n-aria-label="gh.gridAria"></div>
+                                        </div>
+
+                                        <h4 data-i18n="gh.reposH4">📦 Repositórios</h4>
+                                        <div class="gh-repos" id="gh-repos">
+                                            <a href="https://github.com/Dnchf/Portifolio-Danilo" target="_blank"
+                                                rel="noopener"><strong>Portifolio-Danilo</strong><span
+                                                    data-i18n="gh.repoDesc.thissite">Este
+                                                    site.</span></a>
+                                            <a href="https://github.com/Dnchf/projeto-Padaria" target="_blank"
+                                                rel="noopener"><strong>projeto-Padaria</strong><span
+                                                    data-i18n="gh.repoDesc.padaria">Site de uma padaria
+                                                    fictícia.</span></a>
+                                            <a href="https://github.com/Dnchf/Imers-o-Spotify-Alura" target="_blank"
+                                                rel="noopener"><strong>Imers-o-Spotify-Alura</strong><span
+                                                    data-i18n="gh.repoDesc.spotify">Interface
+                                                    inspirada no Spotify.</span></a>
+                                        </div>
+
+                                        <h4 data-i18n="gh.whereH4">🌐 Onde me encontrar</h4>
+                                        <div class="chips chips-gh">
+                                            <a href="https://www.linkedin.com/in/danilo-ch" target="_blank"
+                                                rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                                            <a href="mailto:danilochagasfonseca3@gmail.com"><i
+                                                    class="fa-solid fa-envelope"></i> <span
+                                                    data-i18n="cont.email">E-mail</span></a>
+                                            <a href="https://github.com/Dnchf" target="_blank" rel="noopener"><i
+                                                    class="fa-brands fa-github"></i> GitHub</a>
+                                        </div>
+
+                                        <p class="gh-frase" data-i18n="gh.quote">🕷️ "Nosso lugar ao Sol sempre foi mais
+                                            quente." 🕷️</p>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div>
                     </div>
-                </section>
-            </section>
+                </div>
+            </div>
         </section>
 
-        <section class="secao-linguagens">
-            <section id="linguagens">
-                <section class="linguagens reveal">
-                    <h2>Linguagens</h2>
-                    <div class="detalhe_infos"></div>
+  
+<!-- ================= HABILIDADES ================= -->
+        <section class="secao-habilidades" id="habilidades">
+            <div class="habilidades-sticky reveal">
+                <h2 data-i18n="hab.title">Habilidades</h2>
+                <div class="detalhe_infos"></div>
 
-                    <div class="linguagens-container">
+                <div class="habilidades-viewport" id="habilidades-viewport">
+                    <div class="habilidades-trilho" id="habilidades-trilho">
 
-                        <div class="linguagens-card">
-                            <div class="linguagens-card html">
-                                <div class="icon-box-linguagens">
-                                    <i class="fab fa-html5"></i>
-                                </div>
-                            </div>
-                            <div class="content">
-                                <h3>HTML</h3>
-                                <p>Conhecimentos intermediários em HTML5, com foco em estrutura semântica e
-                                    acessibilidade.
+                        <!-- Slide 1: Desenvolvimento -->
+                        <article class="habilidade-slide ativo">
+                            <div class="hab-texto">
+                                <h3 data-i18n="hab.dev.h3">Desenvolvimento</h3>
+                                <p data-i18n="hab.dev.p">
+                                    É aqui que as ideias saem do papel. Uso HTML5, CSS3, JavaScript e TypeScript para
+                                    dar cara e movimento às interfaces, Node.js nos bastidores e integração de APIs para
+                                    colocar inteligência e automação nos meus projetos.
                                 </p>
                             </div>
-                        </div>
 
-                        <div class="linguagens-card">
-                            <div class="linguagens-card css">
-                                <div class="icon-box-linguagens">
+                            <div class="hab-icones hab-grid-dev">
+                                <div class="hab-card" data-nome="JavaScript" tabindex="0">
+                                    <span class="hab-badge-svg">
+                                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                                            <rect x="6" y="6" width="52" height="52" rx="8" fill="#faa72a" />
+                                            <text x="34" y="47" text-anchor="middle" fill="#1f1f1f"
+                                                font-family="Space Grotesk, sans-serif" font-weight="700"
+                                                font-size="25">JS</text>
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div class="hab-card" data-nome="HTML5" tabindex="0">
+                                    <i class="fa-brands fa-html5"></i>
+                                </div>
+
+                                <div class="hab-card" data-nome="CSS3" tabindex="0">
                                     <i class="fa-brands fa-css3-alt"></i>
                                 </div>
-                            </div>
-                            <div class="content">
-                                <h3>CSS</h3>
-                                <p>Criação de layouts responsivos, animações e organização visual.</p>
-                            </div>
-                        </div>
 
-                        <div class="linguagens-card">
-                            <div class="linguagens-card js">
-                                <div class="icon-box-linguagens">
-                                    <i class="fa-brands fa-square-js"></i>
+                                <div class="hab-card" data-nome="TypeScript" tabindex="0">
+                                    <span class="hab-badge-svg">
+                                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                                            <rect x="6" y="6" width="52" height="52" rx="8" fill="#faa72a" />
+                                            <text x="34" y="47" text-anchor="middle" fill="#1f1f1f"
+                                                font-family="Space Grotesk, sans-serif" font-weight="700"
+                                                font-size="25">TS</text>
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div class="hab-card" data-nome="Node.js" tabindex="0">
+                                    <i class="fa-brands fa-node-js"></i>
                                 </div>
                             </div>
-                            <div class="content">
-                                <h3>JavaScript</h3>
-                                <p>Interatividade, lógica de programação e manipulação do DOM.</p>
-                            </div>
-                        </div>
+                        </article>
 
-                        <div class="linguagens-card">
-                            <div class="linguagens-card java">
-                                <div class="icon-box-linguagens">
-                                    <i class="fa-brands fa-java"></i>
+                        <!-- Slide 2: Dados -->
+                        <article class="habilidade-slide">
+                            <div class="hab-texto">
+                                <h3 data-i18n="hab.data.h3">Dados</h3>
+                                <p data-i18n="hab.data.p">
+                                    Transformo dados brutos em estrutura e visualização. Uso SQL, bancos de dados
+                                    relacionais e Python para organizar e cruzar informações, criando painéis e
+                                    indicadores com Power BI e Excel Avançado.
+                                </p>
+                            </div>
+
+                            <div class="hab-icones hab-grid-staggered">
+                                <div class="hab-card" data-nome="SQL" tabindex="0">
+                                    <i class="fa-solid fa-database"></i>
                                 </div>
-                            </div>
-                            <div class="content">
-                                <h3>Java</h3>
-                                <p>Programação orientada a objetos e desenvolvimento backend.</p>
-                            </div>
-                        </div>
 
-                        <div class="linguagens-card">
-                            <div class="linguagens-card python">
-                                <div class="icon-box-linguagens">
+                                <div class="hab-card" data-nome="Python" tabindex="0">
                                     <i class="fa-brands fa-python"></i>
                                 </div>
-                            </div>
 
-                            <div class="content">
-                                <h3>Python</h3>
-                                <p>Automação, lógica e desenvolvimento de scripts.</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </section>
-            </section>
-        </section>
-        <section class="secao-projetos">
-            <section id="projetos">
-                <section class="projetos reveal">
-
-                    <h2>Projetos</h2>
-                    <div class="detalhe_infos"></div>
-
-                    <div class="projetos-container">
-
-
-                        <div class="projetos-card">
-
-                            <div class="img-box-projetos">
-
-                                <img src="./Src/Imagens/Spotify-logo.png" alt="Spotify Logo" class="img-logo">
-
-
-                                <img src="./Src/Imagens/Projeto-Spotify.png" alt="Projeto Spotify" class="img-projeto">
-                            </div>
-                            <div class="content-projeto">
-                                <h3>Imersão Spotify</h3>
-                                <p>
-                                    Projeto interface semelhante ao Spotify,
-                                    utilizando HTML e CSS para criar um layout responsivo e moderno.
-                                </p>
-                                <br>
-                                <a href="https://github.com/Dnchf/Imers-o-Spotify-Alura" target="_blank">
-                                    Ver Diretorio
-                                </a>
-                            </div>
-
-                        </div>
-
-                        <div class="projetos-card">
-
-                            <div class="img-box-projetos">
-
-                                <img src="./Src/Imagens/Padaria-logo.png" alt="Padaria Logo" class="img-logo">
-
-
-                                <img src="./Src/Imagens/Projeto-Padaria.png" alt="Projeto Padaria" class="img-projeto">
-                            </div>
-                            <div class="content-projeto">
-                                <h3>Padaria</h3>
-                                <p>
-                                    Projeto de uma padaria fictícia, focado em layout moderno,
-                                    identidade visual e organização de seções.
-                                </p>
-                                <a href="https://dnchf.github.io/Projeto-Padaria/" target="_blank">
-                                    Ver Projeto
-                                </a>
-                                <br>
-                                <a href="https://github.com/Dnchf/projeto-Padaria" target="_blank">
-                                    Ver Diretório
-                                </a>
-                            </div>
-
-                        </div>
-
-                        <div class="projetos-card">
-
-                            <div class="img-box-projetos">
-
-                                <h3 class="titulo-card">DN FONSECA</h3>
-
-                                <img src="./Src/Imagens/Projeto-Danilo.png" alt="Projeto Danilo-fonseca"
-                                    class="img-projeto">
-                            </div>
-                            <div class="content-projeto">
-                                <h3>Danilo chagas</h3>
-                                <p>
-                                    Projeto de portifolio pessoal, focado em apresentar minhas habilidades,
-                                    projetos e informações de contato de forma clara e atraente.
-                                </p>
-                                <br>
-                                <a href="https://github.com/Dnchf/Projeto-Padaria" target="_blank">
-                                    Ver Direretório
-                                </a>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </section>
-            </section>
-
-            <section class="secao-contatos">
-                <section id="contatos">
-                    <section class="contatos reveal">
-                        <h2>CONTATOS</h2>
-                        <div class="detalhe_infos"></div>
-
-                        <h3>Entre em contato comigo!</h3>
-                        <div class="icons-contatos">
-                            <a href="mailto:danilochagasfonseca3@gmail.com" class="contato-item email">
-                                <div class="icon-box-contato">
-                                    <i class="fa-solid fa-square-envelope"></i>
+                                <div class="hab-card" data-nome="Power BI" tabindex="0">
+                                    <i class="fa-solid fa-chart-column"></i>
                                 </div>
 
-                            </a>
+                                <div class="hab-card" data-nome="Excel" tabindex="0">
+                                    <i class="fa-solid fa-file-excel"></i>
+                                </div>
+                            </div>
+                        </article>
 
-                            <a href="https://github.com/Dnchf" class="contato-item github">
-                                <div class="icon-box-contato">
-                                    <i class="fa-brands fa-square-github"></i>
+                        <!-- Slide 3: Infra & Cloud -->
+                        <article class="habilidade-slide">
+                            <div class="hab-texto">
+                                <h3 data-i18n-html="hab.infra.h3">INFRA &amp; <br>CLOUD</h3>
+                                <p data-i18n="hab.infra.p">
+                                    Base prática de como tudo roda por baixo dos panos: suporte técnico (Help Desk),
+                                    diagnóstico de hardware e software, redes, cabeamento estruturado e noções de Cloud
+                                    Computing e cibersegurança.
+                                </p>
+                            </div>
+
+                            <div class="hab-icones hab-grid-staggered">
+                                <div class="hab-card" data-nome="Hardware" tabindex="0">
+                                    <i class="fa-solid fa-microchip"></i>
                                 </div>
 
-                                <a href="https://www.linkedin.com/in/danilo-ch" class="contato-item linkedin">
-                                    <div class="icon-box-contato">
-                                        <i class="fa-brands fa-linkedin"></i>
-                                    </div>
+                                <div class="hab-card" data-nome="Cloud" tabindex="0">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                </div>
 
-                                </a>
+                                <div class="hab-card" data-nome="Cibersegurança" data-i18n-datanome="hab.card.cyber"
+                                    tabindex="0">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                            </div>
+                        </article>
 
+                        <!-- Slide 4: Sistemas & Análise -->
+                        <article class="habilidade-slide">
+                            <div class="hab-texto">
+                                <h3 data-i18n-html="hab.systems.h3Html">SISTEMAS <br>&amp; ANÁLISE</h3>
+                                <p data-i18n="hab.systems.p">
+                                    Antes de partir para o código, penso na lógica do negócio. Faço levantamento de
+                                    requisitos, modelagem (UML e BPMN), casos de teste e organização de fluxos com
+                                    Kanban, sistemas ERP e boas práticas de LGPD.
+                                </p>
+                            </div>
 
-                                <a href="https://wa.me/5511934672298" class="contato-item whatsapp">
-                                    <div class="icon-box-contato">
-                                        <i class="fa-brands fa-square-whatsapp"></i>
-                                    </div>
+                            <div class="hab-icones hab-grid-staggered">
+                                <div class="hab-card" data-nome="UML / BPMN" tabindex="0">
+                                    <i class="fa-solid fa-diagram-project"></i>
+                                </div>
 
-                                </a>
+                                <div class="hab-card" data-nome="Kanban" tabindex="0">
+                                    <i class="fa-solid fa-table-columns"></i>
+                                </div>
 
+                                <div class="hab-card" data-nome="Sistemas ERP" data-i18n-datanome="hab.card.erp"
+                                    tabindex="0">
+                                    <i class="fa-solid fa-cubes"></i>
+                                </div>
 
+                                <div class="hab-card" data-nome="LGPD" tabindex="0">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                            </div>
+                        </article>
 
-                            </a>
-                        </div>
-                    </section>
-                </section>
+                    </div>
+                </div>
 
-            </section>
+                <!-- Linha indicadora de progresso -->
+                <div class="hab-progresso" aria-hidden="true">
+                    <span id="hab-progresso-fill"></span>
+                </div>
+            </div>
         </section>
-    </section>
+        
+        <!-- ================= PROJETOS ================= -->
+  
+        <section class="secao-projetos" id="projetos">
+            <div class="projetos reveal">
+                <h2 data-i18n="proj.title">Projetos</h2>
+                <div class="detalhe_infos"></div>
+
+                <div class="projetos-lista">
+
+                    <!-- 1. LiveCOM (Palco Vivo) -->
+                    <article class="proj-card" tabindex="0" aria-label="Projeto LiveCOM" data-i18n-aria-label="proj.livecom.aria">
+                        <div class="proj-conteudo">
+                            <h3 class="proj-nome">LiveCOM <span class="proj-sub">(Palco Vivo)</span></h3>
+                            <div class="proj-chips" role="group" aria-label="Tecnologias do LiveCOM" data-i18n-aria-label="proj.livecom.chipsAria">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PocketBase</span>
+                            </div>
+                            <p class="proj-desc" data-i18n="proj.livecom.p">Sistema de gestão operacional para eventos, desenvolvido em equipe com foco em organização e agilidade. Conta com banco de dados em PocketBase e fallback offline com localStorage.</p>
+                            <div class="proj-acoes">
+                                <!-- TODO: substituir '#' pelos links reais do LiveCOM (GitHub + sistema) -->
+                                <a href="#" class="btn-proj" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="proj.btnGithub">GitHub do projeto</span></a>
+                                <a href="#" class="btn-proj btn-demo" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="proj.btnDemo">Sistema funcionando</span></a>
+                            </div>
+                        </div>
+                        <figure class="proj-imagem">
+                            <img src="./Src/Imagens/Tela-livecom.png" alt="Prévia do sistema LiveCOM" data-i18n-alt="proj.altLivecom" loading="lazy" decoding="async" width="600" height="400">
+                        </figure>
+                    </article>
+
+                    <!-- 2. Pão de Cada Dia (imagem à esquerda) -->
+                    <article class="proj-card flip" tabindex="0" aria-label="Projeto Pão de Cada Dia" data-i18n-aria-label="proj.padaria.aria">
+                        <div class="proj-conteudo">
+                            <h3 class="proj-nome">Pão de Cada Dia</h3>
+                            <div class="proj-chips" role="group" aria-label="Tecnologias do Pão de Cada Dia" data-i18n-aria-label="proj.padaria.chipsAria">
+                                <span>HTML5</span><span>CSS3</span><span>PHP</span><span>Gemini API</span>
+                            </div>
+                            <p class="proj-desc" data-i18n="proj.padaria.p">Vitrine digital responsiva para uma padaria artesanal, equipada com um chatbot integrado à API do Gemini que funciona tanto online quanto offline. Construída com HTML5, CSS3 e JavaScript.</p>
+                            <div class="proj-acoes">
+                                <a href="https://github.com/Dnchf/Projeto-Padaria" class="btn-proj" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="proj.btnGithub">GitHub do projeto</span></a>
+                                <a href="https://projeto-padaria-orcin.vercel.app" class="btn-proj btn-demo" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="proj.btnDemo">Sistema funcionando</span></a>
+                            </div>
+                        </div>
+                        <figure class="proj-imagem">
+                            <img src="./Src/Imagens/Projeto-Padaria.png" alt="Prévia do site Pão de Cada Dia" data-i18n-alt="proj.altPadaria" loading="lazy" decoding="async" width="681" height="403">
+                        </figure>
+                    </article>
+
+                    <!-- 3. Pêssego · Setembro Amarelo -->
+                    <article class="proj-card" tabindex="0" aria-label="Projeto Pêssego - Setembro Amarelo" data-i18n-aria-label="proj.pessego.aria">
+                        <div class="proj-conteudo">
+                            <h3 class="proj-nome">Pêssego <span class="proj-sub" data-i18n="proj.pessego.sub">· Setembro Amarelo</span></h3>
+                            <div class="proj-chips" role="group" aria-label="Tecnologias do projeto Pêssego" data-i18n-aria-label="proj.pessego.chipsAria">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>UI/UX</span>
+                            </div>
+                            <p class="proj-desc" data-i18n="proj.pessego.p">Landing page ilustrada da campanha Setembro Amarelo, unindo design e sensibilidade em torno da saúde mental, com o pêssego como símbolo da causa.</p>
+                            <div class="proj-acoes">
+                                <a href="https://github.com/Dnchf/Pessego" class="btn-proj" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="proj.btnGithub">GitHub do projeto</span></a>
+                                <a href="https://pessego-umber.vercel.app" class="btn-proj btn-demo" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="proj.btnDemo">Sistema funcionando</span></a>
+                            </div>
+                        </div>
+                        <figure class="proj-imagem">
+                            <img src="./Src/Imagens/Tela-pessego.png" alt="Prévia da campanha Setembro Amarelo" data-i18n-alt="proj.altPessego" loading="lazy" decoding="async" width="600" height="400">
+                        </figure>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+<!-- ================= EXPERIÊNCIAS ================= -->
+        <section class="secao-experiencias" id="experiencias">
+            <div class="experiencias reveal">
+                <h2 data-i18n="exp.title">Experiências</h2>
+                <div class="detalhe_infos"></div>
+
+                <div class="experiencias-lista">
+                    <article class="exp-card" data-num="1" tabindex="0">
+                        <div class="exp-topo">
+                            <span class="exp-numero" aria-hidden="true">1</span>
+                            <h3 class="exp-cargo" data-i18n="exp.role1">Estagiário de Análise de Sistemas</h3>
+                        </div>
+                        <p class="exp-desc" data-i18n-html="exp.desc1">Presto suporte técnico resolvendo falhas de <strong>hardware, software e sistemas corporativos</strong>, além de atuar na configuração de equipamentos, <strong>infraestrutura de redes</strong> e <strong>cabeamento estruturado</strong>. Também apoio a operação e manutenção de sistemas aplicando <strong>lógica de programação</strong> e conhecimentos de <strong>banco de dados</strong>.</p>
+                    </article>
+
+                    <article class="exp-card" data-num="2" tabindex="0">
+                        <div class="exp-topo">
+                            <span class="exp-numero" aria-hidden="true">2</span>
+                            <h3 class="exp-cargo" data-i18n="exp.role2">Aprendiz Administrativo</h3>
+                        </div>
+                        <p class="exp-desc" data-i18n-html="exp.desc2">Atuei no setor de manutenção com <strong>controle de estoque</strong>, lançamento de notas fiscais em <strong>sistema ERP</strong> e organização de documentos com foco em <strong>rastreabilidade</strong>, além de apoiar os processos internos e prestar <strong>suporte básico de TI</strong>.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+<!-- ================= CONTATOS ================= -->
+        <section class="secao-contatos" id="contatos">
+            <div class="contatos reveal">
+                <h2 data-i18n="cont.title">Contatos</h2>
+                <div class="detalhe_infos"></div>
+
+                <h3 data-i18n="cont.h3">Entre em contato comigo!</h3>
+
+                <form class="form-contato" id="form-contato">
+                    <div class="campo-contato">
+                        <label for="contato-para" data-i18n="cont.to">Para:</label>
+                        <input type="email" id="contato-para" name="para" value="danilochagasfonseca3@gmail.com" readonly spellcheck="false" autocomplete="off" aria-readonly="true">
+                    </div>
+
+                    <div class="campo-contato">
+                        <label for="contato-assunto" data-i18n="cont.subjectLabel">Assunto:</label>
+                        <input type="text" id="contato-assunto" name="assunto" value="Olá estou entrando em contato com você, vim pelo seu site portfólio" spellcheck="true">
+                    </div>
+
+                    <div class="campo-contato">
+                        <label for="contato-mensagem" data-i18n="cont.messageLabel">Mensagem:</label>
+                        <textarea id="contato-mensagem" name="mensagem" rows="4"></textarea>
+                    </div>
+
+                    <div class="acoes-contato">
+                        <button type="submit" class="btn-enviar"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span data-i18n="cont.send">Enviar mensagem</span></button>
+                        <button type="button" class="btn-copiar" id="btn-copiar-email"><i class="fa-solid fa-copy" aria-hidden="true"></i><span data-i18n="cont.copyEmail">Copiar e-mail</span></button>
+                    </div>
+
+                    <p class="aviso-contato" data-i18n="cont.aviso">O envio abre o seu aplicativo de e-mail padrão já com tudo preenchido — é rapidinho!</p>
+                </form>
+
+                <div class="contato-sociais">
+                    <span class="sociais-label" data-i18n="cont.social">Ou me encontre em:</span>
+                    <div class="icons-contatos">
+                        <a href="https://github.com/Dnchf" class="contato-item github" target="_blank" rel="noopener"
+                            aria-label="GitHub" title="GitHub">
+                            <div class="icon-box-contato"><i class="fa-brands fa-square-github"></i></div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/danilo-ch" class="contato-item linkedin" target="_blank"
+                            rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                            <div class="icon-box-contato"><i class="fa-brands fa-linkedin"></i></div>
+                        </a>
+                        <a href="https://wa.me/5511934672298" class="contato-item whatsapp" target="_blank" rel="noopener"
+                            aria-label="WhatsApp" title="WhatsApp">
+                            <div class="icon-box-contato"><i class="fa-brands fa-square-whatsapp"></i></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
     <footer>
         Developed by <span>Danilo Fonseca</span> - 2026
     </footer>
 
-    <!-- Particles -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="./javascript/i18n.js"></script>
     <script src="./javascript/Script.js"></script>
-    <script src="javascript/Animacao.js"></script>
-
+    <script src="./javascript/Animacao.js"></script>
+    <script src="./javascript/Sobre.js"></script>
+    <script src="./javascript/Habilidades.js"></script>
+    <script src="./javascript/Contato.js"></script>
 </body>
 
 </html>
